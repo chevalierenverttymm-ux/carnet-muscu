@@ -364,8 +364,15 @@ function startLive(s) {
   P(s).items.forEach(it => { const g = sug(it.id); LIVE.sets[it.id] = Array.from({ length: it.sets }, () => ({ kg: it.u === 'pdc' ? '0' : fk(g.load), reps: '', ok: false })); });
   saveLive(); openLive();
 }
+function normLive() { // séance commencée avant une mise à jour du programme
+  P(LIVE.s).items.forEach(it => {
+    const g = sug(it.id), rows = LIVE.sets[it.id] = LIVE.sets[it.id] || [];
+    while (rows.length < it.sets) rows.push({ kg: it.u === 'pdc' ? '0' : (rows.length ? rows[rows.length - 1].kg : fk(g.load)), reps: '', ok: false });
+  });
+  saveLive();
+}
 function openLive() {
-  closeSheet();
+  closeSheet(); normLive();
   $('#live').hidden = false; document.body.style.overflow = 'hidden';
   $('#tabbar').hidden = true; $('#livepill').hidden = true;
   renderLive(); $('#live').scrollTop = 0; showRest(); armBeep(); wake(true);

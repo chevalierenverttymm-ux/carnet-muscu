@@ -1,5 +1,5 @@
 // Met toute l'appli en cache pour qu'elle marche sans réseau à la salle.
-const C = 'cm-v2';
+const C = 'cm-v3';
 const FILES = [
   './',
   'index.html',
@@ -21,18 +21,26 @@ const FILES = [
   'img/cablerow-1.webp',
   'img/calf-0.webp',
   'img/calf-1.webp',
+  'img/concentration-0.webp',
+  'img/concentration-1.webp',
+  'img/crossover-0.webp',
+  'img/crossover-1.webp',
   'img/hammer-0.webp',
   'img/hammer-1.webp',
   'img/incline-0.webp',
   'img/incline-1.webp',
   'img/inclinecurl-0.webp',
   'img/inclinecurl-1.webp',
+  'img/kickback-0.webp',
+  'img/kickback-1.webp',
   'img/lat-0.webp',
   'img/lat-1.webp',
   'img/legcurl-0.webp',
   'img/legcurl-1.webp',
   'img/legraise-0.webp',
   'img/legraise-1.webp',
+  'img/lext-0.webp',
+  'img/lext-1.webp',
   'img/lunge-0.webp',
   'img/lunge-1.webp',
   'img/ohp-0.webp',
@@ -53,10 +61,14 @@ const FILES = [
   'img/reardelt-1.webp',
   'img/row-0.webp',
   'img/row-1.webp',
+  'img/shrug-0.webp',
+  'img/shrug-1.webp',
   'img/skull-0.webp',
   'img/skull-1.webp',
   'img/squat-0.webp',
-  'img/squat-1.webp'
+  'img/squat-1.webp',
+  'img/straightarm-0.webp',
+  'img/straightarm-1.webp'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

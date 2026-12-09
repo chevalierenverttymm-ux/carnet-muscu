@@ -122,24 +122,57 @@ window.CM = (() => {
       how: ['Assis, un haltère tenu à deux mains au-dessus de la tête.',
             'Descends l\'haltère derrière la tête en pliant les coudes, coudes pointés vers le haut.',
             'Remonte en tendant les bras.'],
-      avoid: 'Écarter les coudes ou cambrer le dos.', yt: 'extension triceps haltère nuque' }
+      avoid: 'Écarter les coudes ou cambrer le dos.', yt: 'extension triceps haltère nuque' },
+    crossover: { n: 'Écarté à la poulie', m: ['chest'], p: ['front-deltoids'],
+      how: ['Entre les deux poulies hautes, une poignée dans chaque main, un pied en avant, buste légèrement penché.',
+            'Ramène les mains l\'une vers l\'autre devant le bas de la poitrine, coudes légèrement fléchis.',
+            'Reviens lentement jusqu\'à sentir l\'étirement des pectoraux.'],
+      avoid: 'Plier les coudes pour pousser : le mouvement vient des épaules.', yt: 'écarté poulie vis à vis' },
+    kickback: { n: 'Kickback triceps', m: ['triceps'], p: [],
+      how: ['Main et genou du même côté sur un banc, haltère dans l\'autre main, bras collé au corps.',
+            'Tends le bras vers l\'arrière jusqu\'à ce qu\'il soit droit, le coude ne bouge pas.',
+            'Reviens lentement. Toutes les répétitions d\'un bras, puis l\'autre.'],
+      avoid: 'Balancer l\'haltère avec l\'épaule.', yt: 'kickback triceps haltère' },
+    straightarm: { n: 'Pull-over à la poulie', m: ['upper-back'], p: ['triceps'],
+      how: ['Debout face à la poulie haute, barre droite ou corde, bras tendus devant toi.',
+            'Ramène la barre jusqu\'aux cuisses en gardant les bras tendus et en serrant le dos.',
+            'Remonte lentement jusqu\'à hauteur des yeux.'],
+      avoid: 'Plier les coudes : ça transforme l\'exercice en extension triceps.', yt: 'pull over poulie bras tendus' },
+    lext: { n: 'Leg extension', m: ['quadriceps'], p: [],
+      how: ['Dos contre le dossier, genoux alignés avec l\'axe de la machine, boudin sur le bas des tibias.',
+            'Tends les jambes et contracte 1 seconde en haut.',
+            'Redescends lentement.'],
+      avoid: 'Lancer la charge.', yt: 'leg extension machine' },
+    shrug: { n: 'Shrugs haltères', m: ['trapezius'], p: ['forearm'],
+      how: ['Debout, un haltère dans chaque main le long du corps.',
+            'Monte les épaules le plus haut possible vers les oreilles et tiens 1 seconde.',
+            'Redescends lentement.'],
+      avoid: 'Rouler les épaules ou plier les coudes.', yt: 'shrugs haltères' },
+    concentration: { n: 'Curl concentré', m: ['biceps'], p: ['forearm'],
+      how: ['Assis, coude calé contre l\'intérieur de la cuisse, haltère bras tendu.',
+            'Monte l\'haltère vers l\'épaule en serrant le biceps, le coude reste en appui.',
+            'Redescends complètement. Toutes les répétitions d\'un bras, puis l\'autre.'],
+      avoid: 'Aider avec le buste ou l\'épaule.', yt: 'curl concentré haltère' }
   };
 
   const it = (id, sets, lo, hi, load, u, inc, rest) => ({ id, sets, lo, hi, load, u, inc, rest });
   const PROGRAM = {
     pt: { n: 'Pecs & Triceps', short: 'P', color: '#5B8CFF', items: [
-      it('bench', 4, 6, 8, 50, 'kg', 2.5, 120), it('incline', 3, 8, 10, 18, 'h', 2, 120), it('pecdeck', 3, 10, 12, 40, 'kg', 5, 75),
-      it('skull', 3, 8, 10, 20, 'kg', 2.5, 90), it('pushdown', 3, 10, 12, 20, 'kg', 2.5, 75)] },
+      it('bench', 4, 6, 8, 50, 'kg', 2.5, 120), it('incline', 4, 8, 10, 18, 'h', 2, 120), it('pecdeck', 3, 10, 12, 40, 'kg', 5, 75),
+      it('crossover', 3, 12, 15, 10, 'kg', 2.5, 75), it('skull', 3, 8, 10, 20, 'kg', 2.5, 90), it('pushdown', 3, 10, 12, 20, 'kg', 2.5, 75),
+      it('kickback', 3, 12, 15, 6, 'kg', 1, 60)] },
     db: { n: 'Dos & Biceps', short: 'D', color: '#2EC4B6', items: [
       it('pullup', 4, 5, 8, 0, 'lest', 2.5, 120), it('row', 4, 8, 10, 40, 'kg', 2.5, 120), it('pulldown', 3, 10, 12, 50, 'kg', 2.5, 90),
-      it('cablerow', 3, 10, 12, 45, 'kg', 2.5, 90), it('bbcurl', 3, 8, 10, 25, 'kg', 2.5, 75), it('hammer', 3, 10, 12, 12, 'h', 2, 75)] },
+      it('cablerow', 3, 10, 12, 45, 'kg', 2.5, 90), it('straightarm', 3, 12, 15, 20, 'kg', 2.5, 75), it('bbcurl', 3, 8, 10, 25, 'kg', 2.5, 75),
+      it('hammer', 3, 10, 12, 12, 'h', 2, 75)] },
     ja: { n: 'Jambes & Abdos', short: 'J', color: '#E9A23B', items: [
       it('squat', 4, 6, 8, 40, 'kg', 5, 150), it('rdl', 3, 8, 10, 40, 'kg', 5, 120), it('lunge', 3, 8, 10, 10, 'h', 2, 90),
-      it('legcurl', 3, 10, 12, 35, 'kg', 5, 75), it('calf', 3, 12, 15, 40, 'kg', 5, 60), it('cablecrunch', 3, 12, 15, 30, 'kg', 5, 60),
-      it('legraise', 3, 12, 15, 0, 'pdc', 0, 60)] },
+      it('lext', 3, 10, 12, 40, 'kg', 5, 75), it('legcurl', 3, 10, 12, 35, 'kg', 5, 75), it('calf', 4, 12, 15, 40, 'kg', 5, 60),
+      it('cablecrunch', 3, 12, 15, 30, 'kg', 5, 60), it('legraise', 3, 12, 15, 0, 'pdc', 0, 60)] },
     eb: { n: 'Épaules & Bras', short: 'É', color: '#A68BFA', items: [
       it('ohp', 4, 8, 10, 16, 'h', 2, 120), it('lat', 4, 12, 15, 8, 'h', 1, 75), it('reardelt', 3, 12, 15, 6, 'h', 1, 75),
-      it('inclinecurl', 3, 10, 12, 10, 'h', 2, 75), it('ohtri', 3, 10, 12, 16, 'kg', 2, 75)] }
+      it('shrug', 3, 12, 15, 24, 'h', 2, 75), it('inclinecurl', 3, 10, 12, 10, 'h', 2, 75), it('concentration', 3, 10, 12, 10, 'kg', 2, 60),
+      it('ohtri', 3, 10, 12, 16, 'kg', 2, 75)] }
   };
 
   const TIPS = {
