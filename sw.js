@@ -1,5 +1,5 @@
 // Met toute l'appli en cache pour qu'elle marche sans réseau à la salle.
-const C = 'cm-v3';
+const C = 'cm-v4';
 const FILES = [
   './',
   'index.html',

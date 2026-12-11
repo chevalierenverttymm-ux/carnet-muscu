@@ -158,16 +158,16 @@ window.CM = (() => {
   const it = (id, sets, lo, hi, load, u, inc, rest) => ({ id, sets, lo, hi, load, u, inc, rest });
   const PROGRAM = {
     pt: { n: 'Pecs & Triceps', short: 'P', color: '#5B8CFF', items: [
-      it('bench', 4, 6, 8, 50, 'kg', 2.5, 120), it('incline', 4, 8, 10, 18, 'h', 2, 120), it('pecdeck', 3, 10, 12, 40, 'kg', 5, 75),
+      it('bench', 4, 6, 8, 30, 'kg', 2.5, 120), it('incline', 4, 8, 10, 18, 'h', 2, 120), it('pecdeck', 3, 10, 12, 40, 'kg', 5, 75),
       it('crossover', 3, 12, 15, 10, 'kg', 2.5, 75), it('skull', 3, 8, 10, 20, 'kg', 2.5, 90), it('pushdown', 3, 10, 12, 20, 'kg', 2.5, 75),
       it('kickback', 3, 12, 15, 6, 'kg', 1, 60)] },
     db: { n: 'Dos & Biceps', short: 'D', color: '#2EC4B6', items: [
       it('pullup', 4, 5, 8, 0, 'lest', 2.5, 120), it('row', 4, 8, 10, 40, 'kg', 2.5, 120), it('pulldown', 3, 10, 12, 50, 'kg', 2.5, 90),
       it('cablerow', 3, 10, 12, 45, 'kg', 2.5, 90), it('straightarm', 3, 12, 15, 20, 'kg', 2.5, 75), it('bbcurl', 3, 8, 10, 25, 'kg', 2.5, 75),
-      it('hammer', 3, 10, 12, 12, 'h', 2, 75)] },
+      it('hammer', 3, 10, 12, 10, 'h', 2, 75)] },
     ja: { n: 'Jambes & Abdos', short: 'J', color: '#E9A23B', items: [
-      it('squat', 4, 6, 8, 40, 'kg', 5, 150), it('rdl', 3, 8, 10, 40, 'kg', 5, 120), it('lunge', 3, 8, 10, 10, 'h', 2, 90),
-      it('lext', 3, 10, 12, 40, 'kg', 5, 75), it('legcurl', 3, 10, 12, 35, 'kg', 5, 75), it('calf', 4, 12, 15, 40, 'kg', 5, 60),
+      it('squat', 4, 6, 8, 50, 'kg', 5, 150), it('rdl', 3, 8, 10, 40, 'kg', 5, 120), it('lunge', 3, 8, 10, 10, 'h', 2, 90),
+      it('lext', 3, 10, 12, 45, 'kg', 5, 75), it('legcurl', 3, 10, 12, 35, 'kg', 5, 75), it('calf', 4, 12, 15, 40, 'kg', 5, 60),
       it('cablecrunch', 3, 12, 15, 30, 'kg', 5, 60), it('legraise', 3, 12, 15, 0, 'pdc', 0, 60)] },
     eb: { n: 'Épaules & Bras', short: 'É', color: '#A68BFA', items: [
       it('ohp', 4, 8, 10, 16, 'h', 2, 120), it('lat', 4, 12, 15, 8, 'h', 1, 75), it('reardelt', 3, 12, 15, 6, 'h', 1, 75),
